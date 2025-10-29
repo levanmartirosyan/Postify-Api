@@ -63,9 +63,9 @@ namespace Postify_Api.Controllers
 
                 return Ok(result);
             }
-            catch (UnauthorizedAccessException ex)
+            catch 
             {
-                return Forbid(ex.Message);
+                return StatusCode(403, "You are not allowed to edit this post.");
             }
         }
 
@@ -94,8 +94,11 @@ namespace Postify_Api.Controllers
 
             if (post.UserId != userId && role != "Admin" && role != "Owner")
             {
-                return Forbid("You are not allowed to delete this post.");
+                return StatusCode(403, "You are not allowed to delete this post.");
             }
+
+            _dbContext.postsLikes.RemoveRange(post.Likes);
+            _dbContext.comments.RemoveRange(post.Comments);
 
             _dbContext.posts.Remove(post);
             await _dbContext.SaveChangesAsync();

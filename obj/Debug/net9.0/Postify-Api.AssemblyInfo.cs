@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Postify-Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1607198121cdf2c1bec97aebe4e15588dc9c9628")]
 [assembly: System.Reflection.AssemblyProductAttribute("Postify-Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Postify-Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

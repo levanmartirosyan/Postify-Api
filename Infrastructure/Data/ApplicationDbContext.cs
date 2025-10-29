@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Postify_Api.Domain.Entities;
 using Postify_Api.Models;
 
 namespace Postify_Api.Data
@@ -9,6 +10,7 @@ namespace Postify_Api.Data
         public DbSet<Comment> comments { get; set; }
         public DbSet<User> users { get; set; }  
         public DbSet<PostLike> postsLikes { get; set; }
+        public DbSet<EmailVerification> EmailVerifications { get; set; }
 
         public ApplicationDbContext(DbContextOptions options) : base(options)
         {
@@ -32,13 +34,13 @@ namespace Postify_Api.Data
                 .HasMany(p => p.Comments)
                 .WithOne(c => c.Post)
                 .HasForeignKey(c => c.PostId)
-                .OnDelete(DeleteBehavior.Restrict); 
+                .OnDelete(DeleteBehavior.Cascade); 
 
             builder.Entity<Post>()
                 .HasMany(p => p.Likes)
                 .WithOne(pl => pl.Post)
                 .HasForeignKey(pl => pl.PostId)
-                .OnDelete(DeleteBehavior.Restrict); 
+                .OnDelete(DeleteBehavior.Cascade); 
 
             builder.Entity<Comment>()
                 .HasKey(c => c.CommentId);
@@ -63,6 +65,16 @@ namespace Postify_Api.Data
                 .WithMany(u => u.LikedPosts)
                 .HasForeignKey(pl => pl.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<EmailVerification>(e =>
+            {
+                e.HasKey(x => x.Id);
+                e.Property(x => x.Email).IsRequired().HasMaxLength(256);
+                e.Property(x => x.CodeHash).IsRequired().HasMaxLength(128);
+
+                e.HasIndex(x => new { x.Email, x.IsUsed, x.ExpiresAt });
+                e.HasIndex(x => x.CreatedAt);
+            });
         }
     }
 }

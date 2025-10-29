@@ -168,3 +168,4 @@ C:\Users\levan\OneDrive\Рабочий стол\ItStep Back\Postify-Api\Postify-
 C:\Users\levan\OneDrive\Рабочий стол\ItStep Back\Postify-Api\Postify-Api\obj\Debug\net9.0\ref\Postify-Api.dll
 C:\Users\levan\OneDrive\Рабочий стол\ItStep Back\Postify-Api\Postify-Api\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 C:\Users\levan\OneDrive\Рабочий стол\ItStep Back\Postify-Api\Postify-Api\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\levan\OneDrive\Рабочий стол\ItStep Back\Postify-Api\Postify-Api\obj\Debug\net9.0\Postify-Api.sourcelink.json
