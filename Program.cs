@@ -117,8 +117,6 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
     app.UseCors(MyAllowSpecificOrigins);
 
     app.MapOpenApi();
@@ -129,7 +127,6 @@ if (app.Environment.IsDevelopment())
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Postify API V1");
         c.RoutePrefix = "swagger";
     });
-}
 
 app.UseHttpsRedirection();
 
